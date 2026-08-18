@@ -139,9 +139,10 @@ class SppBillRepository {
     const [countRows] = await db.execute(countSql, params);
     const total = countRows[0].total;
 
-    sql += ` ORDER BY b.billing_month DESC, s.class ASC, s.name ASC LIMIT ? OFFSET ?`;
-    const offset = (page - 1) * limit;
-    params.push(Number(limit), Number(offset));
+    const limitNum = Math.max(1, parseInt(limit) || 10);
+    const offsetNum = Math.max(0, (parseInt(page) - 1) * limitNum);
+
+    sql += ` ORDER BY b.billing_month DESC, s.class ASC, s.name ASC LIMIT ${limitNum} OFFSET ${offsetNum}`;
 
     const [rows] = await db.execute(sql, params);
     return { rows, total, page: Number(page), limit: Number(limit) };
