@@ -51,10 +51,9 @@ const errorHandler = (err, req, res, next) => {
   return errorResponse(
     res,
     500,
-    process.env.NODE_ENV === 'production'
-      ? 'Terjadi kesalahan internal pada server.'
-      : err.message || 'Internal Server Error',
-    'INTERNAL_SERVER_ERROR'
+    err.message || 'Internal Server Error',
+    'INTERNAL_SERVER_ERROR',
+    process.env.NODE_ENV === 'development' ? { stack: err.stack } : undefined
   );
 };
 
