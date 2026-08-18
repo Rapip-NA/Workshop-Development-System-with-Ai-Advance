@@ -32,8 +32,12 @@ class FonnteService {
     }
 
     try {
+      const endpoint = (fonnteConfig.apiUrl && fonnteConfig.apiUrl.startsWith('http'))
+        ? fonnteConfig.apiUrl.trim()
+        : 'https://api.fonnte.com/send';
+
       const response = await axios.post(
-        fonnteConfig.apiUrl,
+        endpoint,
         {
           target: formattedPhone,
           message: message,
